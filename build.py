@@ -9,12 +9,13 @@ def save(path,title,desc,body,data):
     urls.append(url)
     file=Path(path+'index.html')
     file.parent.mkdir(exist_ok=True,parents=True)
+    verification = '<meta name="google-site-verification" content="-nCG8fB32aEEOzS6vygSkTjeMiigs0hhacrvQPxgpZ0" />\n' if not path else ''
     file.write_text(f'''<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+{verification}<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{root}market.svg">
 <link rel="stylesheet" href="/style.css"><script type="application/ld+json">{json.dumps(dict(data,**{'@context':'https://schema.org','url':url}),ensure_ascii=False).replace('<',r'__LT__')}</script></head>
-<body><header><a href="/"><b>瀚本作品集</b></a><nav><a href="/#products">全部產品</a><a href="/profit/">損益試算</a></nav></header>
-<main>{body}</main><footer>瀚本作品集 · 台灣<a href="/#products">瀏覽產品 ↑</a></footer></body></html>'''.replace('__LT__',chr(92)+'u003c'))
+<body><header><a href="/"><b>瀚本數位</b></a><nav><a href="/#products">全部產品</a><a href="/profit/">損益試算</a></nav></header>
+<main>{body}</main><footer>瀚本數位 · 台灣<a href="/#products">瀏覽產品 ↑</a></footer></body></html>'''.replace('__LT__',chr(92)+'u003c'))
 guide='<a class="guide" href="/profit/"><small>免費工具　／　收攤試算</small><h3>擺攤一天賣一萬元，能留下多少？ ↗</h3>輸入營收、耗用成本、攤租與其他費用，立即試算。</a>'
 cards=''
 items=[]
@@ -39,12 +40,12 @@ for i,(slug,name,kind,desc,link) in enumerate(products,1):
     if slug=='qiaoyu':
         extra='<h2>百元套餐怎麼選？</h2><p>A 餐為翅腿 11 支，B 餐為翅腿 5 支加三節翅 5 支，C 餐為三節翅 9 支。各餐 NT$100，實際價格與供應以現場為準。</p><p>採流動出攤，暫無本週場次公告。</p>'
     cta=f'<a class="btn" href="{link}">前往 App Store 下載 ↗</a>' if link else ('<p>產品規劃中，尚未開放本站下載。</p>' if slug!='qiaoyu' else '')
-    save(path,name+'｜'+kind+'・瀚本作品集',desc,f'<article class="article"><small>{kind}　／　{status}</small><h1>{name}</h1><p>{desc}</p>{cta}{extra}</article>',data)
-save('','瀚本作品集｜攤商記帳王 PRO、擺攤損益試算與生活工具','查詢攤商記帳王 PRO 的功能、訂閱費用與 iPhone 下載方式，免費試算擺攤損益，探索瀚本的生活工具與嘉義美食。',f'''
+    save(path,name+'｜'+kind+'・瀚本數位',desc,f'<article class="article"><small>{kind}　／　{status}</small><h1>{name}</h1><p>{desc}</p>{cta}{extra}</article>',data)
+save('','瀚本數位｜攤商記帳王 PRO、擺攤損益試算與生活工具','查詢攤商記帳王 PRO 的功能、訂閱費用與 iPhone 下載方式，免費試算擺攤損益，探索更多生活工具與嘉義美食。',f'''
 <div class="hero"><div><small>本期主打　／　攤商記帳王 PRO</small><h1>今天收攤，<br><em>賺了多少？</em></h1><p>把現金、平台收入和攤租分開記，扣掉食材與日常開銷，看清每次出攤的成果。</p><a class="btn" href="/stall/">看功能與下載 ↗</a><a class="second" href="/profit/">先算一筆 →</a></div><img src="/market.svg" alt="市集攤車與手機損益圖表示意"></div>
 <section id="products"><small>產品目錄</small><h2>擺攤生意與日常生活</h2><div class="grid">{cards}</div></section>{guide}''',{'@type':'ItemList','itemListElement':items})
 fields=''.join(f'<label>{k}<input type="number" min="0" max="999999999" required step="0.01" value="{v}"></label>' for k,v in zip(['當日營收','食材及包材耗用','攤位租金','其他費用'],[10000,5500,600,700]))
-save('profit/','擺攤一天賺多少？免費夜市攤販損益試算｜瀚本作品集','輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。',f'''<article class="article"><small>免費試算　／　新台幣</small><h1>擺攤一天賺多少？</h1><p>範例中，賣了 10,000 元，扣掉 5,500 元耗用、600 元攤租與 700 元其他費用，剩下 3,200 元。把下面的數字換成你的就能試算。資料只在本頁計算。</p>
+save('profit/','擺攤一天賺多少？免費夜市攤販損益試算｜瀚本數位','輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。',f'''<article class="article"><small>免費試算　／　新台幣</small><h1>擺攤一天賺多少？</h1><p>範例中，賣了 10,000 元，扣掉 5,500 元耗用、600 元攤租與 700 元其他費用，剩下 3,200 元。把下面的數字換成你的就能試算。資料只在本頁計算。</p>
 <form onsubmit="return false">{fields}<output aria-live="polite">當日結餘　NT$3,200</output><button class="btn" type="reset">還原範例</button></form><p>其他費用可含油錢、人事、平台手續費與每日分攤的固定開銷。未列入的成本、自己的工時和稅金都會影響實際收益。</p>
 <h2>如何算出今天的耗用？</h2><p>用期初庫存成本加上今天進貨，再扣掉收攤時的剩餘庫存成本。例如早上有 3,000 元存貨，今天補貨 4,000 元，晚上剩 1,500 元，當日耗用就是 5,500 元。</p>
 <a class="btn" href="/stall/">用攤商記帳王記錄每次出攤 →</a></article>

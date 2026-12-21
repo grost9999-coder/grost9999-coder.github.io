@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>擺攤一天賺多少？免費夜市攤販損益試算｜瀚本作品集</title><meta name="description" content="輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。"><link rel="canonical" href="https://grost9999-coder.github.io/profit/">
-<meta property="og:title" content="擺攤一天賺多少？免費夜市攤販損益試算｜瀚本作品集"><meta property="og:description" content="輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。"><meta property="og:url" content="https://grost9999-coder.github.io/profit/"><meta property="og:type" content="website"><meta property="og:image" content="https://grost9999-coder.github.io/market.svg">
+<title>擺攤一天賺多少？免費夜市攤販損益試算｜瀚本數位</title><meta name="description" content="輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。"><link rel="canonical" href="https://grost9999-coder.github.io/profit/">
+<meta property="og:title" content="擺攤一天賺多少？免費夜市攤販損益試算｜瀚本數位"><meta property="og:description" content="輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。"><meta property="og:url" content="https://grost9999-coder.github.io/profit/"><meta property="og:type" content="website"><meta property="og:image" content="https://grost9999-coder.github.io/market.svg">
 <link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@type": "WebPage", "name": "擺攤損益試算", "@context": "https://schema.org", "url": "https://grost9999-coder.github.io/profit/"}</script></head>
-<body><header><a href="/"><b>瀚本作品集</b></a><nav><a href="/#products">全部產品</a><a href="/profit/">損益試算</a></nav></header>
+<body><header><a href="/"><b>瀚本數位</b></a><nav><a href="/#products">全部產品</a><a href="/profit/">損益試算</a></nav></header>
 <main><article class="article"><small>免費試算　／　新台幣</small><h1>擺攤一天賺多少？</h1><p>範例中，賣了 10,000 元，扣掉 5,500 元耗用、600 元攤租與 700 元其他費用，剩下 3,200 元。把下面的數字換成你的就能試算。資料只在本頁計算。</p>
 <form onsubmit="return false"><label>當日營收<input type="number" min="0" max="999999999" required step="0.01" value="10000"></label><label>食材及包材耗用<input type="number" min="0" max="999999999" required step="0.01" value="5500"></label><label>攤位租金<input type="number" min="0" max="999999999" required step="0.01" value="600"></label><label>其他費用<input type="number" min="0" max="999999999" required step="0.01" value="700"></label><output aria-live="polite">當日結餘　NT$3,200</output><button class="btn" type="reset">還原範例</button></form><p>其他費用可含油錢、人事、平台手續費與每日分攤的固定開銷。未列入的成本、自己的工時和稅金都會影響實際收益。</p>
 <h2>如何算出今天的耗用？</h2><p>用期初庫存成本加上今天進貨，再扣掉收攤時的剩餘庫存成本。例如早上有 3,000 元存貨，今天補貨 4,000 元，晚上剩 1,500 元，當日耗用就是 5,500 元。</p>
@@ -14,4 +14,4 @@ const [sales,cost,rent,fees]=Array.from(form.querySelectorAll('input'),x=>Math.r
 out.value=form.checkValidity()?'當日結餘　NT$'+((sales-cost-rent-fees)/100).toLocaleString('zh-TW'):'請完整填入非負金額，最多兩位小數';
 }
 form.oninput=calc;form.onreset=()=>setTimeout(calc);calc()
-</script></main><footer>瀚本作品集 · 台灣<a href="/#products">瀏覽產品 ↑</a></footer></body></html>
+</script></main><footer>瀚本數位 · 台灣<a href="/#products">瀏覽產品 ↑</a></footer></body></html>
