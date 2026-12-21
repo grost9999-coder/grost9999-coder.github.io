@@ -1,9 +1,170 @@
 [
-["stall","攤商記帳王 PRO","夜市・市集","記錄每日營收、進貨與攤租，收攤後看清楚今天賺了多少。","https://apps.apple.com/tw/app/id6817730804"],
-["rite","安心身後事","生活服務","協助家屬了解身後事流程，整理禮儀服務項目與報價。",""],
-["policy","保單健康檢查","保障整理","依家庭成員整理保單，分開檢視個人險與團體保障。",""],
-["marinade","醃製配方管理師","食品製作","依肉品重量換算原料，記錄每批配方、照片與成本。",""],
-["yingwen","映文","內容創作","把照片與想法整理成貼文、分鏡腳本與短影音字幕。",""],
-["family","小芽日和","親子共學","從孩子每天遇到的小事，找出親子可以一起玩的練習。",""],
-["qiaoyu","喬鈺酥香屋","嘉義美食","嘉義流動攤車的紅麴豆乳雞，提供翅腿與三節翅組合。",""]
+  {
+    "slug": "stall",
+    "name": "攤商記帳王 PRO",
+    "category": "夜市・市集",
+    "description": "記錄每日營收、進貨與攤租，收攤後看清楚今天賺了多少。",
+    "store": "https://apps.apple.com/tw/app/id6817730804",
+    "status": "已上架"
+  },
+  {
+    "slug": "rite",
+    "name": "安心身後事",
+    "category": "生活服務",
+    "description": "協助家屬了解身後事流程，整理禮儀服務項目與報價。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "policy",
+    "name": "保單健康檢查",
+    "category": "保障整理",
+    "description": "依家庭成員整理保單，分開檢視個人險與團體保障。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "marinade",
+    "name": "醃製配方管理師",
+    "category": "食品製作",
+    "description": "依肉品重量換算原料，記錄每批配方、照片與成本。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "yingwen",
+    "name": "映文",
+    "category": "內容創作",
+    "description": "把照片與想法整理成貼文、分鏡腳本與短影音字幕。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "family",
+    "name": "小芽日和",
+    "category": "親子共學",
+    "description": "從孩子每天遇到的小事，找出親子可以一起玩的練習。",
+    "store": "",
+    "status": "試用版"
+  },
+  {
+    "slug": "text",
+    "name": "字捕手 TextHarbor",
+    "category": "文字擷取",
+    "description": "從照片擷取文字，方便複製與整理紙本資料。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "keyboard",
+    "name": "九宮格注音",
+    "category": "中文輸入",
+    "description": "為習慣九宮格排列的使用者設計 iPhone 繁體注音鍵盤。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "unzip",
+    "name": "解壓口袋",
+    "category": "檔案管理",
+    "description": "在 iPhone 上處理壓縮檔與解壓後的檔案。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "ai",
+    "name": "隨手 AI",
+    "category": "日常工具",
+    "description": "為 iPhone 設計的日常 AI 助手，探索簡化手機操作的方式。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "cloud",
+    "name": "我們的回憶",
+    "category": "家庭相簿",
+    "description": "規劃讓家人共同上傳、整理與回顧照片。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "photo",
+    "name": "Ben 私人相簿",
+    "category": "照片整理",
+    "description": "以個人使用為主的 iPhone 相簿專案。",
+    "store": "",
+    "status": "內部使用"
+  },
+  {
+    "slug": "clean",
+    "name": "ClearPocket",
+    "category": "空間管理",
+    "description": "整理手機儲存空間，協助檢視可清理的項目。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "daypick",
+    "name": "Daypick",
+    "category": "日程整理",
+    "description": "整理待辦、照片與行程提醒的手機助手。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "baobab",
+    "name": "Baobab",
+    "category": "保單整理",
+    "description": "拍攝保單頁面，再逐項核對辨識出的內容。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "baobao",
+    "name": "保保",
+    "category": "保單管理",
+    "description": "以網頁整理保單的早期版本。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "post",
+    "name": "出攤公告產生器",
+    "category": "攤商工具",
+    "description": "編排市集時間、地點與套餐，製作每週出攤文宣。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "order",
+    "name": "喬鈺酥香屋線上訂購",
+    "category": "點餐工具",
+    "description": "為流動攤車規劃餐點選擇與訂單流程，目前未開放線上接單。",
+    "store": "",
+    "status": "開發中"
+  },
+  {
+    "slug": "ledger",
+    "name": "喬鈺酥香屋記帳系統",
+    "category": "營運工具",
+    "description": "自用的出攤收支管理網頁，公開下載請選攤商記帳王 PRO。",
+    "store": "",
+    "status": "內部使用"
+  },
+  {
+    "slug": "taiwaitong",
+    "name": "攤位通",
+    "category": "攤商工具",
+    "description": "為攤商設計的行動工具專案，公開功能與推出日期待公布。",
+    "store": "",
+    "status": "原型"
+  },
+  {
+    "slug": "qiaoyu",
+    "name": "喬鈺酥香屋",
+    "category": "嘉義美食",
+    "description": "嘉義流動攤車的紅麴豆乳雞，提供翅腿與三節翅組合。",
+    "store": "",
+    "status": "品牌介紹"
+  }
 ]
