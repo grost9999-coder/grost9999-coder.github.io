@@ -21,3 +21,6 @@ for item in json.loads(Path('products.json').read_text()):
  s=(Path(item['slug'])/'index.html').read_text()
  assert ('href="https://apps.apple.com/' in s)==(item['status']=='已上架'),item['slug']
 print(len(pages),'pages',len(expected),'indexable')
+assert set(Path('sitemap.txt').read_text().splitlines())==expected
+assert all((Path(x)/'index.html').exists() for x in ('stall','profit','guides'))
+assert all(Path(x).exists() for x in ('share.jpg','digital.jpg','ui.js'))

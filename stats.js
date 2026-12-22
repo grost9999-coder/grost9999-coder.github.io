@@ -55,11 +55,3 @@ if(el('totals')){
  el('notice').textContent=online?'已同意傳送至 Google Analytics。':'經你同意後，本站會載入 Google Analytics 並傳送頁面、來源與點擊事件，可能使用 Cookie。';
  }
 }
-if(el('filters')){
- el('filters').hidden=false;
- el('filters').onclick=e=>{
-  const group=e.target.dataset.show;if(!group)return;
-  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===group)));
-  document.querySelectorAll('[data-group]').forEach(a=>a.hidden=group!=='all'&&a.dataset.group!==group);
- };
-}
