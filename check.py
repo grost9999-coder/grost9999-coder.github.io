@@ -6,6 +6,9 @@ pages=list(Path('.').rglob('index.html'))
 expected=set()
 for f in pages:
  s=f.read_text()
+ if '此頁已停止展示' in s:
+  assert 'noindex' in s and 'href="/"' in s
+  continue
  url=root+str(f).removesuffix('index.html')
  if 'noindex' not in s:expected.add(url)
  assert f'rel="canonical" href="{url}"' in s and s.count('<h1>')==1,f
@@ -20,6 +23,8 @@ assert 'OAI-SearchBot' in Path('robots.txt').read_text()
 for item in json.loads(Path('products.json').read_text()):
  s=(Path(item['slug'])/'index.html').read_text()
  assert ('href="https://apps.apple.com/' in s)==(item['status']=='已上架'),item['slug']
+assert Path('index.html').read_text().count('data-group="live"')==1
+assert '開發中' not in Path('index.html').read_text()
 print(len(pages),'pages',len(expected),'indexable')
 assert set(Path('sitemap.txt').read_text().splitlines())==expected
 assert all((Path(x)/'index.html').exists() for x in ('stall','profit','guides'))

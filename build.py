@@ -2,7 +2,7 @@ import json,html
 from pathlib import Path
 from xml.etree import ElementTree as ET
 root='https://grost9999-coder.github.io/'
-products=json.loads(Path('products.json').read_text())
+products=[p for p in json.loads(Path('products.json').read_text()) if (p['status']=='已上架' and p['store']) or p['slug']=='qiaoyu']
 urls=[]
 def save(path,title,desc,body,data):
     assert root+path not in urls
@@ -64,12 +64,12 @@ for i,product in enumerate(products,1):
     assert not link or link.startswith('https://apps.apple.com/')
     assert slug.isascii() and slug.isalnum() and (not link or link.startswith('https://'))
     path=slug+'/'
-    items.append({'@type':'ListItem','position':i,'name':name,'url':root+path})
+    if link: items.append({'@type':'ListItem','position':i,'name':name,'url':root+path})
     name,kind,desc,link=map(html.escape,(name,kind,desc,link))
 
     group='live' if link else ('brand' if slug=='qiaoyu' else 'dev')
 
-    cards+=f'<a class="card" data-group="{group}" href="/{path}"><small>{kind}<em>{status}</em></small><h3>{name} ↗</h3><p>{desc}</p></a>'
+    if link: cards+=f'<a class="card" data-group="{group}" href="/{path}"><small>{kind}<em>{status}</em></small><h3>{name} ↗</h3><p>{desc}</p></a>'
     data={'@type':'WebPage','name':name,'description':desc}
     extra=''
     if link:
@@ -93,9 +93,9 @@ for i,product in enumerate(products,1):
     if slug=='stall':
         cta='<div class="actions">'+cta_store+'<a href="/profit/">先試算損益 →</a></div>'
     else:
-        extra+='<a class="guide" href="/#products">← 探索其他產品</a>'
+        extra+='<a class="guide" href="/#products">← 回到官網</a>'
     save(path,('攤商記帳王 PRO｜夜市擺攤記帳 App、進貨庫存與淨利分析｜瀚本數位' if slug=='stall' else name+'｜'+kind+'・瀚本數位'),desc,f'<article class="article"><small>{kind}　／　{status}</small><h1>{name}</h1><p>{desc}</p>{cta}{extra}</article>',data)
-save('','瀚本數位｜攤商記帳王 PRO、擺攤損益試算與生活工具','查詢攤商記帳王 PRO 的功能、訂閱費用與 iPhone 下載方式，免費試算擺攤損益，探索更多生活工具與嘉義美食。',f'''
+save('','瀚本數位｜攤商記帳王 PRO、擺攤損益試算與記帳教學','查詢攤商記帳王 PRO 的功能、訂閱費用與 iPhone 下載方式，免費試算擺攤損益，了解嘉義在地品牌喬鈺酥香屋。',f'''
 
 <section class="hero"><div class="intro"><small>攤商記帳王 PRO　 /　iPhone・iPad</small>
 <h1>忙了一整天，<br>到底<em>賺多少？</em></h1>
@@ -108,9 +108,8 @@ save('','瀚本數位｜攤商記帳王 PRO、擺攤損益試算與生活工具'
 <div class="line"><label for="food">食材與包材</label><input type="number" id="food" inputmode="decimal" min="0" max="999999999" step=".01" value="5500"></div><div class="line"><label for="fixed">攤租與其他費用</label><input id="fixed" type="number" inputmode="decimal" min="0" max="999999999" step=".01" value="1300"></div>
 <button class="full" id="restore">還原範例 ↺</button></div></div></section>
 <section class="block"><small>01　/　經營筆記</small><h2>從對帳到選攤位</h2><div class="trio">{reads}</div></section>
-<section id="products" class="block"><small>02　/　產品目錄</small><h2>找一個適合你的工具</h2>
-<div id="filters" hidden><input type="search" id="find" aria-label="搜尋產品" placeholder="搜尋產品、用途或關鍵字"><div><button data-show="all" aria-pressed="true">全部</button><button data-show="live">已上架</button><button data-show="dev">尚未公開</button><button data-show="brand">品牌</button></div><span role="status" id="hits"></span></div>
-<div class="grid">{cards}</div><button id="more" hidden>顯示全部產品 ↓</button><button id="reset" hidden>清除搜尋與篩選</button></section>''',{'@type':'ItemList','itemListElement':items})
+<section id="products" class="block"><small>02　/　攤商實用工具</small><h2>記帳與試算</h2>
+<div class="grid">{cards}<a class="card" href="/profit/"><small>網頁工具</small><h3>擺攤損益試算 ↗</h3><p>免安裝，輸入營收、耗用和攤租，試算每天的結餘率。</p></a><a class="card" href="/qiaoyu/"><small>嘉義在地品牌</small><h3>喬鈺酥香屋 ↗</h3><p>認識紅麴豆乳雞與百元套餐。</p></a></div></section>''',{'@type':'ItemList','itemListElement':items})
 fields=''.join(f'<label>{k}<input type="number" inputmode="decimal" min="0" max="999999999" required step="0.01" value="{v}"></label>' for k,v in zip(['當日營收','食材及包材耗用','攤位租金','其他費用'],[10000,5500,600,700]))
 save('profit/','擺攤一天賺多少？免費夜市攤販損益試算｜瀚本數位','輸入當天營收、實際耗用、攤租和其他費用，試算收攤後的結餘。',f'''<article class="article"><small>免費試算　／　新台幣</small><h1>擺攤一天賺多少？</h1><p>範例中，賣了 10,000 元，扣掉 5,500 元耗用、600 元攤租與 700 元其他費用，剩下 3,200 元。把下面的數字換成你的就能試算。資料只在本頁計算。</p>
 <form onsubmit="return false">{fields}<div class="result"><output aria-live="polite">當日結餘　NT$3,200</output><div id="ratio"></div></div><button class="btn" type="reset">還原範例</button></form><p>其他費用可含油錢、人事、平台手續費與每日分攤的固定開銷。未列入的成本、自己的工時和稅金都會影響實際收益。</p>
